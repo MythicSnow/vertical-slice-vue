@@ -16,7 +16,7 @@
     "lint:eslint": "eslint . --fix --cache",
     "format": "prettier --write --experimental-cli src/",
     "arch:test": "depcruise src --config depcruise.config.cjs",
-    "arch:graph": "depcruise src --config depcruise.config.cjs --output-type dot | dot -T svg > architecture.svg"
+    "arch:report": "depcruise src --config depcruise.config.cjs --output-type err-html --output-to architecture-report.html"
   },
   "dependencies": {
     "pinia": "^3.0.4",
