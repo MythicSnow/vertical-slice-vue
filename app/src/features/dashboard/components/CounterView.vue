@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { useDummyComposable } from '../composables/useDummyComposable'
+
 defineProps<{
   counter: number
 }>()
@@ -9,8 +11,12 @@ const emit = defineEmits<{
 function emitClick() {
   emit('btnClick')
 }
+
+const { dummy, doSomething } = useDummyComposable()
 </script>
 <template>
-    <p>{{ counter }}</p>
-    <button @click="emitClick"></button>
+  <p>{{ counter }}</p>
+  <p>Dummy: {{ dummy }}</p>
+  <button @click="emitClick">Increase Counter</button>
+  <button @click="doSomething">Dummy Action</button>
 </template>

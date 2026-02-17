@@ -13,7 +13,7 @@ module.exports = {
             from: { path: "^src/features/([^/]+)/" }, // any feature
             to: {
                 dependencyTypesNot: ["npm"],
-                path: "^src/features/(?!\\1/)",         // negative lookahead: blocks other features
+                path: "^src/features/(?!$1/)",         // negative lookahead: blocks other features
             }
         },
         // ❌ App router can only use layouts & feature pages
