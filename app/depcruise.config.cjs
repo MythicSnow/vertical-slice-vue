@@ -8,7 +8,7 @@ module.exports = {
     forbidden: [
         // ❌ No cross-feature imports
         {
-            name: "no-cross-feature-imports",
+            name: "features/feature-cannot-depend-on-another-feature",
             severity: "error",
             from: { path: "^src/features/([^/]+)/" }, // any feature
             to: {
@@ -18,8 +18,8 @@ module.exports = {
         },
         // ❌ App router can only use layouts & feature pages
         {
-            name: "router-boundary",
-            comment: "Router may only depend on layouts or feature pages",
+            name: "app/router-can-only-depend-on-layouts-and-feature-pages",
+            comment: "App router may only depend on layouts or feature pages (not other app layers or features)",
             severity: "error",
             from: { path: "^src/app/router" },
             to: {
@@ -29,7 +29,7 @@ module.exports = {
         },
         // ❌ Pages only allowed specific dependencies
         {
-            name: "feature-pages-boundary",
+            name: "feature/pages-can-only-depend-on-components-stores-and-domain",
             severity: "error",
             from: { path: "^src/features/.*/pages" },
             to: {
@@ -40,7 +40,7 @@ module.exports = {
         },
         // ❌ Feature components restrictions
         {
-            name: "feature-components-boundary",
+            name: "feature/components-can-only-depend-on-shared-and-local-components-and-composables",
             severity: "error",
             from: { path: "^src/features/.*/components" },
             to: {
@@ -51,7 +51,7 @@ module.exports = {
         },
         // ❌ Feature store → only domain
         {
-            name: "feature-store-boundary",
+            name: "feature/store-can-only-depend-on-domain",
             severity: "error",
             from: { path: "^src/features/.*/store" },
             to: {
@@ -61,7 +61,7 @@ module.exports = {
         },
         // ❌ Feature domain → services or plugins
         {
-            name: "feature-domain-boundary",
+            name: "feature/domain-can-only-depend-on-services-plugins-and-shared-plugins",
             severity: "error",
             from: { path: "^src/features/.*/domain" },
             to: {
@@ -72,7 +72,7 @@ module.exports = {
         },
         // ❌ Shared plugins must not depend on anything
         {
-            name: "plugins-no-deps",
+            name: "shared/plugins-must-not-depend-on-internal-src-code",
             severity: "error",
             from: { path: "^src/.*/plugins" },
             to: {
@@ -82,7 +82,7 @@ module.exports = {
         },
         // ❌ No upward dependency to app from shared or features
         {
-            name: "no-depend-on-app",
+            name: "shared-and-features/cannot-depend-on-app-layer",
             severity: "error",
             from: { path: "^src/(shared|features)" },
             to: {
