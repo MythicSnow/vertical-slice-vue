@@ -19,6 +19,8 @@
     "arch:report": "depcruise src --config depcruise.config.cjs --output-type err-html --output-to architecture-report.html"
   },
   "dependencies": {
+    "@tanstack/vue-query": "^5.92.9",
+    "axios": "^1.13.5",
     "pinia": "^3.0.4",
     "sass": "^1.97.3",
     "vue": "beta",
