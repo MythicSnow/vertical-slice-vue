@@ -9,6 +9,7 @@ import { useCounterStore } from '../../../shared/stores/counter';
 import { useDashboard } from '../domain/useDashboard';
 import CounterView from '../components/CounterView.vue';
 import DataView from '../components/DataView.vue';
+
 const counterStore = useCounterStore();
 
 const { dashboardData, isLoading, isError, error, refetch } = useDashboard();

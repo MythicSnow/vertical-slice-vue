@@ -29,13 +29,13 @@ module.exports = {
         },
         // ❌ Pages only allowed specific dependencies
         {
-            name: "feature/pages-can-only-depend-on-components-stores-and-domain",
+            name: "feature/pages-can-only-depend-on-components-stores-types-and-domain",
             severity: "error",
             from: { path: "^src/features/.*/pages" },
             to: {
                 dependencyTypesNot: ["npm"],
                 pathNot:
-                    "^src/features/.*/(components|store|domain)|^src/shared/store"
+                    "^src/features/.*/(components|store|domain|types)|^src/shared/store"
             }
         },
         // ❌ Feature components restrictions
@@ -46,7 +46,7 @@ module.exports = {
             to: {
                 dependencyTypesNot: ["npm"],
                 pathNot:
-                    "^src/features/.*/(components|composables)|^src/shared/(components|composables)"
+                    "^src/features/.*/(components|composables|types)|^src/shared/(components|composables)"
             }
         },
         // ❌ Feature store → only domain
@@ -67,7 +67,37 @@ module.exports = {
             to: {
                 dependencyTypesNot: ["npm"],
                 pathNot:
-                    "^src/features/.*/services|^src/features/.*/plugins|^src/shared/plugins"
+                    "^src/features/.*/(services|plugins|types)|^src/shared/plugins"
+            }
+        },
+        // ❌ Feature services cannot depend on domain
+        {
+            name: "feature/services-cannot-depend-on-domain",
+            severity: "error",
+            from: { path: "^src/features/.*/services" },
+            to: {
+                dependencyTypesNot: ["npm"],
+                path: "^src/features/.*/domain"
+            }
+        },
+        // ❌ Feature types must not depend on anything
+        {
+            name: "feature/types-must-not-depend-on-internal-src-code",
+            severity: "error",
+            from: { path: "^src/features/.*/types" },
+            to: {
+                dependencyTypesNot: ["npm"],
+                path: "^src"
+            }
+        },
+        // ❌ Feature composables must not depend on anything
+        {
+            name: "feature/composables-must-not-depend-on-internal-src-code",
+            severity: "error",
+            from: { path: "^src/features/.*/composables" },
+            to: {
+                dependencyTypesNot: ["npm"],
+                path: "^src"
             }
         },
         // ❌ Shared plugins must not depend on anything

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { un } from 'vue-router/dist/index-Cu9B0wDz.mjs';
 import type { DashboardItem } from '../types/dashboard.types';
 
 defineProps<{
@@ -9,7 +8,6 @@ defineProps<{
     error: string | null,
     refetch: () => void
 }>()
-
 </script>
 <template>
     <div v-if="isLoading">Loading...</div>
