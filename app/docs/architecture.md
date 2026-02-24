@@ -22,6 +22,7 @@ Jede Schicht hat eine klar definierte Verantwortung und darf nur auf bestimmte a
 ```
 src/
 ├── app/                    # Anwendungsebene
+│   ├── components/        # App-Level-Komponenten (z.B. Header, Navigation)
 │   ├── layouts/           # Layout-Komponenten
 │   └── router/            # Routing-Konfiguration
 ├── features/              # Feature-Module (Vertical Slices)
@@ -47,6 +48,16 @@ src/
 
 Die oberste Anwendungsebene orchestriert die gesamte Anwendung.
 
+#### `components/`
+- **Verantwortung**: App-Level-Komponenten wie Header, Navigation, Footer
+- **Darf verwenden**:
+  - ✅ Shared Components (`src/shared/components`)
+  - ✅ Shared Composables (`src/shared/composables`)
+  - ✅ NPM-Pakete
+- **Darf NICHT verwenden**:
+  - ❌ Features
+  - ❌ Domain, Store, Services
+
 #### `router/`
 - **Verantwortung**: Routing-Konfiguration und Navigation
 - **Darf verwenden**: 
@@ -59,7 +70,13 @@ Die oberste Anwendungsebene orchestriert die gesamte Anwendung.
 
 #### `layouts/`
 - **Verantwortung**: Wiederverwendbare Layout-Strukturen
-- **Darf verwenden**: Shared Components und NPM-Pakete
+- **Darf verwenden**:
+  - ✅ App Components (`src/app/components`)
+  - ✅ Shared Components
+  - ✅ NPM-Pakete
+- **Darf NICHT verwenden**:
+  - ❌ Features direkt
+  - ❌ Domain, Store, Services
 
 ---
 

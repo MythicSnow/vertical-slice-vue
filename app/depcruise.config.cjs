@@ -110,6 +110,26 @@ module.exports = {
                 path: "^src"
             }
         },
+        // ❌ App components can only use shared components/composables
+        {
+            name: "app/components-can-only-depend-on-shared-components-and-composables",
+            severity: "error",
+            from: { path: "^src/app/components" },
+            to: {
+                dependencyTypesNot: ["npm"],
+                pathNot: "^src/shared/(components|composables)"
+            }
+        },
+        // ❌ App layouts can only use app components and shared components
+        {
+            name: "app/layouts-can-only-depend-on-app-components-and-shared",
+            severity: "error",
+            from: { path: "^src/app/layouts" },
+            to: {
+                dependencyTypesNot: ["npm"],
+                pathNot: "^src/app/components|^src/shared/(components|composables)"
+            }
+        },
         // ❌ No upward dependency to app from shared or features
         {
             name: "shared-and-features/cannot-depend-on-app-layer",
